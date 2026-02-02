@@ -1,0 +1,242 @@
+<section class="contact-section py-5">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold mb-3">Contactez-<span class="text-accent">nous</span></h1>
+      <p class="lead text-muted fs-4">Nous sommes là pour répondre à toutes vos questions</p>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="row mb-5">
+      <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{responseTime}}</div>
+          <p class="mb-0 text-muted">Temps de réponse moyen</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{satisfactionRate}}</div>
+          <p class="mb-0 text-muted">Satisfaction client</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{supportHours}}</div>
+          <p class="mb-0 text-muted">Support disponible</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Informations de contact -->
+      <div class="col-lg-4 mb-5 mb-lg-0">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-primary text-white py-4">
+            <h4 class="mb-0"><i class="bi bi-info-circle me-2"></i>Informations de contact</h4>
+          </div>
+          <div class="card-body p-4">
+            <div *ngFor="let info of contactInfo" class="mb-4">
+              <div class="d-flex">
+                <div class="contact-icon bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                     style="width: 50px; height: 50px;">
+                  <i class="bi {{info.icon}} fs-4"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-1">{{info.title}}</h6>
+                  <p class="mb-0 text-muted" *ngIf="!info.link">{{info.content}}</p>
+                  <a *ngIf="info.link" 
+                     [href]="info.link" 
+                     class="text-decoration-none text-primary"
+                     target="_blank">
+                    {{info.content}}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carte interactive -->
+            <div class="mt-4">
+              <div class="map-placeholder bg-light rounded p-4 text-center">
+                <i class="bi bi-map fs-1 text-primary mb-3"></i>
+                <h6 class="fw-bold mb-2">Notre Localisation</h6>
+                <p class="text-muted small mb-0">Tunis, Tunisia</p>
+                <a href="https://maps.google.com/?q=Tunis+Tunisia" 
+                   class="btn btn-sm btn-outline-primary mt-2"
+                   target="_blank">
+                  <i class="bi bi-geo-alt me-1"></i>Voir sur Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="mt-4">
+              <h6 class="fw-bold mb-3">Suivez-nous</h6>
+              <div class="d-flex gap-2">
+                <a href="#" class="btn btn-outline-primary btn-social">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="#" class="btn btn-outline-primary btn-social">
+                  <i class="bi bi-twitter"></i>
+                </a>
+                <a href="#" class="btn btn-outline-primary btn-social">
+                  <i class="bi bi-linkedin"></i>
+                </a>
+                <a href="#" class="btn btn-outline-primary btn-social">
+                  <i class="bi bi-instagram"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire de contact -->
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-primary text-white py-4">
+            <h4 class="mb-0"><i class="bi bi-envelope me-2"></i>Envoyez-nous un message</h4>
+          </div>
+          <div class="card-body p-4">
+            <!-- Message de succès -->
+            <div *ngIf="submitted" class="alert alert-success fade-in">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-check-circle-fill fs-4 me-3 text-success"></i>
+                <div>
+                  <h5 class="fw-bold mb-1">Message envoyé avec succès!</h5>
+                  <p class="mb-0">Nous vous répondrons dans les plus brefs délais.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulaire -->
+            <form *ngIf="!submitted" (submit)="onSubmit(); $event.preventDefault()">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Nom complet *</label>
+                  <input type="text" class="form-control" 
+                         [(ngModel)]="contactForm.name" 
+                         name="name" 
+                         required
+                         placeholder="Votre nom">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Email *</label>
+                  <input type="email" class="form-control" 
+                         [(ngModel)]="contactForm.email" 
+                         name="email" 
+                         required
+                         placeholder="votre@email.com">
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Téléphone</label>
+                  <input type="tel" class="form-control" 
+                         [(ngModel)]="contactForm.phone" 
+                         name="phone"
+                         placeholder="+216 XX XXX XXX">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Entreprise</label>
+                  <input type="text" class="form-control" 
+                         [(ngModel)]="contactForm.company" 
+                         name="company"
+                         placeholder="Nom de votre entreprise">
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Sujet *</label>
+                  <input type="text" class="form-control" 
+                         [(ngModel)]="contactForm.subject" 
+                         name="subject" 
+                         required
+                         placeholder="Sujet de votre message">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Type de demande</label>
+                  <select class="form-select" 
+                          [(ngModel)]="contactForm.service" 
+                          name="service">
+                    <option *ngFor="let service of services" 
+                            [value]="service.value">
+                      {{service.label}}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-bold">Message *</label>
+                <textarea class="form-control" 
+                          rows="5" 
+                          [(ngModel)]="contactForm.message" 
+                          name="message" 
+                          required
+                          placeholder="Décrivez votre projet ou votre demande..."></textarea>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">* Champs obligatoires</small>
+                <button type="submit" 
+                        class="btn btn-primary btn-lg px-5"
+                        [disabled]="!isFormValid() || isLoading">
+                  <span *ngIf="isLoading">
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    Envoi en cours...
+                  </span>
+                  <span *ngIf="!isLoading">
+                    <i class="bi bi-send me-2"></i>Envoyer le message
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="card border-0 shadow-sm mt-4">
+          <div class="card-header bg-light py-4">
+            <h4 class="mb-0"><i class="bi bi-question-circle me-2"></i>Questions fréquentes</h4>
+          </div>
+          <div class="card-body p-0">
+            <div class="accordion" id="faqAccordion">
+              <div *ngFor="let faq of faqs; let i = index" 
+                   class="accordion-item border-0">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" 
+                          type="button" 
+                          (click)="toggleFAQ(i)"
+                          [class.collapsed]="!faq.isOpen">
+                    {{faq.question}}
+                  </button>
+                </h2>
+                <div [class.show]="faq.isOpen" 
+                     class="accordion-collapse collapse"
+                     [style.height]="faq.isOpen ? 'auto' : '0'">
+                  <div class="accordion-body text-muted">
+                    {{faq.answer}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Temps de réponse -->
+        <div class="alert alert-info mt-4 border-0 shadow-sm">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-info-circle fs-4 me-3 text-primary"></i>
+            <div>
+              <h6 class="fw-bold mb-1">Temps de réponse garanti</h6>
+              <p class="mb-0">Nous nous engageons à répondre à toutes les demandes dans un délai maximum de 24 heures ouvrables.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

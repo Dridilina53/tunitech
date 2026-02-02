@@ -1,0 +1,85 @@
+.contact-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.contact-icon {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: rotate(10deg) scale(1.1);
+    background: linear-gradient(135deg, #2A4B8C 0%, #00C9B1 100%) !important;
+    color: white !important;
+  }
+}
+
+.map-placeholder {
+  border: 2px dashed #e2e8f0;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: #2A4B8C;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+}
+
+.btn-social {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+}
+
+.accordion-button {
+  background-color: #f8f9fa;
+  color: #2A4B8C;
+  font-weight: 500;
+  
+  &:not(.collapsed) {
+    background-color: rgba(42, 75, 140, 0.1);
+    color: #2A4B8C;
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 0.25rem rgba(42, 75, 140, 0.25);
+  }
+}
+
+.accordion-collapse {
+  transition: height 0.3s ease;
+}
+
+// Animation pour le formulaire
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 40px 0 !important;
+  }
+  
+  .btn-lg {
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
+  .map-placeholder {
+    margin-bottom: 1rem;
+  }
+}
+

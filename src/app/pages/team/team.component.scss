@@ -1,0 +1,51 @@
+.team-section {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.member-avatar {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+}
+
+.value-icon {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: rotate(10deg) scale(1.1);
+    background: linear-gradient(135deg, #00C9B1 0%, #2A4B8C 100%) !important;
+    color: white !important;
+  }
+}
+
+.hover-card {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+    
+    .member-avatar {
+      transform: scale(1.05);
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .team-section {
+    padding: 40px 0 !important;
+  }
+  
+  .member-avatar {
+    width: 60px !important;
+    height: 60px !important;
+    
+    span {
+      font-size: 1.25rem !important;
+    }
+  }
+}

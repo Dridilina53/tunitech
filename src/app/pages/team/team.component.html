@@ -1,0 +1,164 @@
+<section class="team-section py-5">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold mb-3">Notre <span class="text-accent">Équipe</span> d'Experts</h1>
+      <p class="lead text-muted fs-4">Découvrez les talents derrière le succès de Tunitech</p>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="row mb-5">
+      <div class="col-md-3 col-6 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{stats.totalMembers}}</div>
+          <p class="mb-0 text-muted">Membres</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{stats.avgExperience}}</div>
+          <p class="mb-0 text-muted">Expérience moyenne</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{stats.completedProjects}}+</div>
+          <p class="mb-0 text-muted">Projets réalisés</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-4">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <div class="text-primary display-4 fw-bold mb-2">{{stats.clientSatisfaction}}</div>
+          <p class="mb-0 text-muted">Satisfaction client</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Départements -->
+    <div class="mb-5">
+      <h3 class="fw-bold mb-4">Nos <span class="text-accent">Départements</span></h3>
+      <div class="row g-3">
+        <div class="col-md-2 col-4" *ngFor="let dept of departments">
+          <div class="card border-0 shadow-sm text-center p-3 hover-card" 
+               [style.border-left]="'4px solid ' + dept.color">
+            <div class="fw-bold mb-1">{{dept.name}}</div>
+            <div class="text-muted small">{{dept.count}} membre(s)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Membres de l'équipe -->
+    <h3 class="fw-bold mb-4">Rencontrez notre <span class="text-accent">Équipe</span></h3>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" *ngFor="let member of teamMembers">
+        <div class="card border-0 shadow-lg hover-card h-100">
+          <!-- En-tête avec photo et rôle -->
+          <div class="card-header bg-transparent border-0 pt-4">
+            <div class="d-flex align-items-center">
+              <div class="member-avatar rounded-circle d-flex align-items-center justify-content-center me-3"
+                   [style.background-color]="member.imageColor"
+                   [style.width]="'80px'"
+                   [style.height]="'80px'">
+                <span class="text-white fs-3 fw-bold">
+                    {{getMemberInitials(member.name)}}                
+                </span>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-1">{{member.name}}</h5>
+                <div class="d-flex align-items-center">
+                  <span class="badge bg-primary me-2">{{member.department}}</span>
+                  <span class="text-muted small">{{member.experience}} exp.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corps de la carte -->
+          <div class="card-body">
+            <!-- Titre et rôle -->
+            <div class="mb-3">
+              <h6 class="text-accent fw-bold mb-2">{{member.role}}</h6>
+              <p class="text-muted mb-3">{{member.description}}</p>
+            </div>
+
+            <!-- Compétences -->
+            <div class="mb-3">
+              <h6 class="fw-bold mb-2">Compétences</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span *ngFor="let skill of member.skills" 
+                      class="badge bg-light text-dark border">
+                  {{skill}}
+                </span>
+              </div>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="mt-4">
+              <div class="d-flex gap-2">
+                <a *ngIf="member.social.linkedin" 
+                   [href]="member.social.linkedin"
+                   class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-linkedin"></i>
+                </a>
+                <a *ngIf="member.social.email" 
+                   [href]="'mailto:' + member.social.email"
+                   class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-envelope"></i>
+                </a>
+                <a *ngIf="member.social.github" 
+                   [href]="member.social.github"
+                   class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section valeurs -->
+    <div class="row mt-5 pt-5">
+      <div class="col-lg-8 mx-auto">
+        <div class="card border-0 shadow-lg bg-primary text-white">
+          <div class="card-body p-5 text-center">
+            <h3 class="fw-bold mb-4">Nos <span class="text-accent">Valeurs</span></h3>
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="p-3">
+                  <div class="value-icon bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                       style="width: 60px; height: 60px;">
+                    <i class="bi bi-lightbulb fs-4"></i>
+                  </div>
+                  <h5 class="fw-bold">Innovation</h5>
+                  <p class="mb-0">Nous repoussons les limites du marketing digital</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3">
+                  <div class="value-icon bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                       style="width: 60px; height: 60px;">
+                    <i class="bi bi-people fs-4"></i>
+                  </div>
+                  <h5 class="fw-bold">Collaboration</h5>
+                  <p class="mb-0">Nous travaillons ensemble pour exceller</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3">
+                  <div class="value-icon bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                       style="width: 60px; height: 60px;">
+                    <i class="bi bi-award fs-4"></i>
+                  </div>
+                  <h5 class="fw-bold">Excellence</h5>
+                  <p class="mb-0">Nous visons l'excellence dans chaque projet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,1 +1,282 @@
-/* You can add global styles to this file, and also import other style files */
+/* Import Bootstrap */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* Variables de couleurs pour Tuniteck */
+$primary-color: #477DD7; 
+$secondary-color: #4c83d5;
+$accent-color: #065b8c; 
+$light-color: #F8F9FA;
+$dark-color: #70777f;
+
+/* Styles globaux */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: $dark-color;
+  background-color: #f5f7fa;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Classes utilitaires */
+.bg-primary { background-color: #477DD7 !important; }
+.bg-secondary { background-color: #4c83d5 !important; }
+.bg-accent { background-color: $accent-color !important; }
+
+.text-primary { color: #477DD7 !important; }
+.text-secondary { color: #4c83d5 !important; }
+.text-accent { color: $accent-color !important; }
+
+.btn-primary {
+  background-color: #477DD7;
+  border-color: #477DD7;
+  transition: all 0.3s ease;
+  
+  &:hover, &:focus {
+    background-color:#477DD7;
+    border-color:#477DD7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(#477DD7, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  background-color: #4c83d5;
+  border-color: #4c83d5;
+  transition: all 0.3s ease;
+  
+  &:hover, &:focus {
+    background-color: #4c83d5;
+    border-color: #4c83d5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(#4c83d5, 0.3);
+  }
+}
+
+.btn-accent {
+  background-color: $accent-color;
+  border-color: $accent-color;
+  color: white;
+  transition: all 0.3s ease;
+  
+  &:hover, &:focus {
+    background-color:#065b8c;
+    border-color:#065b8c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($accent-color, 0.3);
+  }
+}
+
+/* Section styles */
+.section-padding {
+  padding: 80px 0;
+}
+
+.section-title {
+  position: relative;
+  margin-bottom: 60px;
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: $accent-color;
+    border-radius: 2px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .card {
+    margin-bottom: 1rem;
+  }
+  
+  .navbar-brand span {
+    font-size: 1rem;
+  }
+  
+  .section-padding {
+    padding: 60px 0;
+  }
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Card hover effects */
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+  }
+}
+
+/* Navigation */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  
+  .nav-link {
+    position: relative;
+    font-weight: 500;
+    margin: 0 5px;
+    
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: $accent-color;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    &:hover:after,
+    &.active:after {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar {
+    .nav-link {
+      padding: 0.5rem 0;
+      margin: 0;
+      
+      &:after {
+        display: none;
+      }
+    }
+  }
+}
+
+/* Badge colors */
+.badge {
+  &.bg-info { background-color: #17a2b8 !important; }
+  &.bg-success { background-color: #28a745 !important; }
+  &.bg-warning { background-color: #ffc107 !important; color: #000 !important; }
+  &.bg-danger { background-color: #dc3545 !important; }
+  &.bg-secondary { background-color: #4c83d5 !important; }
+}
+
+/* Form styles */
+.form-control, .form-select {
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+  padding: 10px 15px;
+  
+  &:focus {
+    border-color: #477DD7;
+    box-shadow: 0 0 0 0.25rem rgba(#477DD7, 0.25);
+  }
+}
+
+/* Feature icons */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  
+  i {
+    font-size: 1.5rem;
+  }
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+  
+  a {
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: $accent-color !important;
+    }
+  }
+}
+
+/* Loading spinner */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Utilities */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.shadow-soft {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08) !important;
+}
+
+.rounded-lg {
+  border-radius: 15px !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #477DD7;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:#477DD7;
+}

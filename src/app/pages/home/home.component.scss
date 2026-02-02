@@ -1,0 +1,43 @@
+.hero-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  position: relative;
+  
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(42, 75, 140, 0.05) 0%, rgba(0, 201, 177, 0.05) 100%);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+  }
+}
+
+.dashboard-preview {
+  background: #f8f9fa;
+  min-height: 300px;
+}
+
+.stats {
+  > div {
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    min-width: 120px;
+  }
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  
+  i {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,171 @@
+<!-- Hero Section -->
+<section class="hero-section py-5 bg-light">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6 fade-in">
+        <h1 class="display-4 fw-bold mb-4">
+          Gérez vos <span class="text-primary">tâches marketing</span> avec efficacité
+        </h1>
+        <p class="lead mb-4">
+          Une plateforme spécialement conçue pour les agences de marketing comme Tunitech. 
+          Organisez, priorisez et suivez toutes vos tâches en un seul endroit.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-5">
+          <a routerLink="/tasks" class="btn btn-primary btn-lg px-4 py-3">
+            <i class="bi bi-play-circle me-2"></i> Essayer maintenant
+          </a>
+          <a href="#features" class="btn btn-outline-primary btn-lg px-4 py-3">
+            <i class="bi bi-info-circle me-2"></i> En savoir plus
+          </a>
+        </div>
+        
+        <div class="stats d-flex gap-4">
+          <div>
+            <h3 class="text-primary fw-bold mb-1">500+</h3>
+            <p class="text-muted mb-0">Agences satisfaites</p>
+          </div>
+          <div>
+            <h3 class="text-primary fw-bold mb-1">98%</h3>
+            <p class="text-muted mb-0">Satisfaction client</p>
+          </div>
+          <div>
+            <h3 class="text-primary fw-bold mb-1">40%</h3>
+            <p class="text-muted mb-0">Gain de temps</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6 slide-in-left">
+        <div class="card border-0 shadow-lg rounded-lg overflow-hidden mt-5 mt-lg-0">
+          <div class="card-header bg-primary text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0"><i class="bi bi-kanban me-2"></i>Tableau de bord</h5>
+              <span class="badge bg-accent">Live</span>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="dashboard-preview p-4">
+              <div class="d-flex align-items-center mb-4">
+                <div class="me-3">
+                  <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2">
+                    <i class="bi bi-check-circle-fill fs-4"></i>
+                  </div>
+                </div>
+                <div>
+                  <h6 class="mb-1">Projet: Campagne Q1</h6>
+                  <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-primary" style="width: 75%"></div>
+                  </div>
+                  <small class="text-muted">15/20 tâches complétées</small>
+                </div>
+              </div>
+              
+              <div class="row g-3">
+                <div class="col-4">
+                  <div class="text-center p-3 bg-primary bg-opacity-10 rounded">
+                    <div class="text-primary fw-bold mb-1">8</div>
+                    <small>À faire</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                    <div class="text-warning fw-bold mb-1">12</div>
+                    <small>En cours</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                    <div class="text-success fw-bold mb-1">15</div>
+                    <small>Terminé</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold mb-3 section-title">Fonctionnalités <span class="text-accent">clés</span></h2>
+      <p class="text-muted fs-5">Découvrez pourquoi notre solution est parfaite pour votre agence</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let feature of features">
+        <div class="card border-0 shadow-sm h-100 hover-card">
+          <div class="card-body p-4">
+            <div class="feature-icon mb-3" [ngClass]="'bg-' + feature.color + ' bg-opacity-10 text-' + feature.color">
+              <i class="bi {{feature.icon}} fs-4"></i>
+            </div>
+            <h4 class="card-title fw-bold mb-3">{{feature.title}}</h4>
+            <p class="card-text text-muted">{{feature.description}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5 bg-light">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold mb-3 section-title">Ce qu'ils <span class="text-accent">disent</span></h2>
+      <p class="text-muted fs-5">Découvrez les témoignages de nos clients satisfaits</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-4" *ngFor="let testimonial of testimonials">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="d-flex mb-3">
+              <div *ngFor="let star of [1,2,3,4,5]; let i = index" class="me-1">
+                <i class="bi bi-star-fill" 
+                   [ngClass]="(i + 1) <= testimonial.rating ? 'text-warning' : 'text-secondary'">
+                </i>
+              </div>
+            </div>
+            <p class="card-text mb-4 fst-italic">"{{testimonial.content}}"</p>
+            <div class="d-flex align-items-center">
+              <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+                   style="width: 50px; height: 50px;">
+                {{getInitials(testimonial.name)}}
+              </div>
+              <div>
+                <h6 class="fw-bold mb-0">{{testimonial.name}}</h6>
+                <small class="text-muted">{{testimonial.role}}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+  <div class="container py-5">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <h2 class="fw-bold mb-4 display-5">Prêt à optimiser votre workflow?</h2>
+        <p class="lead mb-4 fs-4">Rejoignez des centaines d'agences de marketing qui utilisent déjà notre plateforme.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a routerLink="/tasks" class="btn btn-light btn-lg px-5 py-3">
+            <i class="bi bi-rocket-takeoff me-2"></i> Commencer gratuitement
+          </a>
+          <a routerLink="/contact" class="btn btn-outline-light btn-lg px-5 py-3">
+            <i class="bi bi-chat-dots me-2"></i> Nous contacter
+          </a>
+        </div>
+        <p class="mt-4 text-white-50">Essai gratuit de 14 jours • Aucune carte requise</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,284 @@
+<section id="tasks" class="py-5">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5">
+      <div class="mb-4 mb-md-0">
+        <h2 class="fw-bold display-5">Tableau des <span class="text-accent">Tâches</span></h2>
+        <p class="text-muted fs-5">Gérez toutes vos tâches marketing en un seul endroit</p>
+      </div>
+      <button class="btn btn-primary btn-lg px-4 py-3" (click)="isAddingTask = true">
+        <i class="bi bi-plus-circle me-2"></i> Nouvelle Tâche
+      </button>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="row mb-5">
+      <div class="col-6 col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <h3 class="text-primary display-6">{{getStats().total}}</h3>
+          <p class="mb-0 text-muted">Tâches totales</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <h3 class="text-success display-6">{{getStats().completed}}</h3>
+          <p class="mb-0 text-muted">Terminées</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <h3 class="text-warning display-6">{{getStats().urgent}}</h3>
+          <p class="mb-0 text-muted">Urgentes</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center py-4 hover-card">
+          <h3 class="text-secondary display-6">{{getTasksByStatus('todo').length}}</h3>
+          <p class="mb-0 text-muted">À faire</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire d'ajout -->
+    <div class="card mb-5 border-primary border-2 shadow-lg" *ngIf="isAddingTask">
+      <div class="card-header bg-primary text-white py-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Ajouter une nouvelle tâche</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="isAddingTask = false"></button>
+        </div>
+      </div>
+      <div class="card-body p-4">
+        <form (submit)="addTask(); $event.preventDefault()">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Titre *</label>
+              <input type="text" class="form-control form-control-lg" [(ngModel)]="newTask.title" name="title" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Assigné à *</label>
+              <input type="text" class="form-control form-control-lg" [(ngModel)]="newTask.assignee" name="assignee" required>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label fw-bold">Description</label>
+            <textarea class="form-control" [(ngModel)]="newTask.description" name="description" rows="3" placeholder="Décrivez la tâche..."></textarea>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <label class="form-label fw-bold">Statut</label>
+              <select class="form-select" [(ngModel)]="newTask.status" name="status">
+                <option *ngFor="let status of statuses" [value]="status.key">{{status.value}}</option>
+              </select>
+            </div>
+            <div class="col-md-3 mb-3">
+              <label class="form-label fw-bold">Priorité</label>
+              <select class="form-select" [(ngModel)]="newTask.priority" name="priority">
+                <option *ngFor="let priority of priorities" [value]="priority.key">{{priority.value}}</option>
+              </select>
+            </div>
+            <div class="col-md-3 mb-3">
+              <label class="form-label fw-bold">Date d'échéance</label>
+              <input type="date" class="form-control" [(ngModel)]="newTask.dueDate" name="dueDate">
+            </div>
+            <div class="col-md-3 mb-3">
+              <label class="form-label fw-bold">Tags</label>
+              <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="tagInput" name="tagInput" 
+                       (keyup.enter)="addTag()" placeholder="Ajouter un tag">
+                <button class="btn btn-outline-primary" type="button" (click)="addTag()">
+                  <i class="bi bi-plus"></i>
+                </button>
+              </div>
+              <div class="mt-2 d-flex flex-wrap gap-1">
+                <span *ngFor="let tag of newTask.tags" class="badge bg-info">
+                  {{tag}} 
+                  <i class="bi bi-x ms-1 cursor-pointer" (click)="removeTag(tag)"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline-secondary px-4" (click)="isAddingTask = false">
+              Annuler
+            </button>
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check-circle me-2"></i> Créer la tâche
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Filtres -->
+    <div class="card mb-4 border-0 shadow-sm">
+      <div class="card-body p-3">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="🔍 Rechercher..." 
+                   [(ngModel)]="filters.search">
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="filters.priority">
+              <option value="">Toutes priorités</option>
+              <option *ngFor="let p of priorities" [value]="p.key">{{p.value}}</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="filters.assignee">
+              <option value="">Tous membres</option>
+              <option *ngFor="let a of assignees" [value]="a">{{a}}</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="filters.tag">
+              <option value="">Tous tags</option>
+              <option *ngFor="let tag of allTags" [value]="tag">{{tag}}</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="filters.status">
+              <option value="">Tous statuts</option>
+              <option *ngFor="let s of statuses" [value]="s.key">{{s.value}}</option>
+            </select>
+          </div>
+          <div class="col-md-1">
+            <button class="btn btn-outline-secondary w-100" (click)="resetFilters()" title="Réinitialiser">
+              <i class="bi bi-arrow-clockwise"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mt-3 text-muted small">
+          {{filteredTasks.length}} tâche(s) trouvée(s)
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableau Kanban -->
+    <div class="row">
+      <div class="col-lg-3 mb-4" *ngFor="let status of statuses">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header py-3 d-flex justify-content-between align-items-center bg-light">
+            <h5 class="mb-0 d-flex align-items-center">
+              <span class="badge {{taskService.getStatusColor(status.key)}} me-2">&nbsp;&nbsp;</span>
+              {{status.value}}
+            </h5>
+            <span class="badge bg-dark">{{getTasksByStatus(status.key).length}}</span>
+          </div>
+          <div class="card-body p-3 kanban-column" 
+               (drop)="onDrop($event, status.key)"
+               (dragover)="onDragOver($event)"
+               [class.drag-over]="false">
+            
+            <div class="task-list">
+              <div class="card mb-3 task-card" 
+                   *ngFor="let task of getTasksByStatus(status.key)"
+                   draggable="true"
+                   (dragstart)="onDragStart($event, task)">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="card-title mb-0 fw-bold">{{task.title}}</h6>
+                    <div class="dropdown">
+                      <button class="btn btn-sm btn-link text-dark p-0" type="button" 
+                              data-bs-toggle="dropdown">
+                        <i class="bi bi-three-dots-vertical"></i>
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a class="dropdown-item" (click)="editTask(task)">
+                            <i class="bi bi-pencil me-2"></i>Modifier
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item text-danger" (click)="deleteTask(task.id)">
+                            <i class="bi bi-trash me-2"></i>Supprimer
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <p class="card-text small text-muted mb-2">{{task.description | slice:0:80}}{{task.description.length > 80 ? '...' : ''}}</p>
+                  
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge {{taskService.getPriorityColor(task.priority)}}">
+                      {{taskService.getTaskPriorityLabel(task.priority)}}
+                    </span>
+                    <small class="text-muted">
+                      <i class="bi bi-calendar me-1"></i>
+                      {{task.dueDate | date: 'dd/MM/yy'}}
+                    </small>
+                  </div>
+                  
+                  <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-primary">
+                      <i class="bi bi-person me-1"></i>
+                      {{task.assignee}}
+                    </small>
+                    <div>
+                      <span *ngFor="let tag of task.tags" 
+                            class="badge bg-light text-dark me-1">
+                        {{tag}}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div *ngIf="getTasksByStatus(status.key).length === 0" 
+                 class="text-center text-muted py-4">
+              <i class="bi bi-inbox fs-1 mb-2"></i>
+              <p class="mb-0">Aucune tâche</p>
+              <small>Déposez une tâche ici</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal d'édition -->
+    <div class="modal fade" id="editTaskModal" tabindex="-1" *ngIf="selectedTask">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Modifier la tâche</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form (submit)="updateTask(); $event.preventDefault()">
+              <div class="mb-3">
+                <label class="form-label">Titre</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedTask.title" name="title" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" [(ngModel)]="selectedTask.description" name="description" rows="3"></textarea>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Statut</label>
+                  <select class="form-select" [(ngModel)]="selectedTask.status" name="status">
+                    <option *ngFor="let status of statuses" [value]="status.key">{{status.value}}</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Priorité</label>
+                  <select class="form-select" [(ngModel)]="selectedTask.priority" name="priority">
+                    <option *ngFor="let priority of priorities" [value]="priority.key">{{priority.value}}</option>
+                  </select>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Enregistrer</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
